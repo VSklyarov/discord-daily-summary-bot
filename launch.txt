@@ -1,0 +1,5 @@
+Запуск бота
+
+cd D:\Job\discord-daily-summary-bot
+.\.venv\Scripts\Activate.ps1
+python bot.py

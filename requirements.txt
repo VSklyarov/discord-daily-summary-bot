@@ -1,0 +1,9 @@
+discord.py
+davey>=0.1.0
+anthropic
+python-dotenv
+tzdata
+discord-ext-voice-recv
+PyNaCl
+openai
+pymssql

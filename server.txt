@@ -1,0 +1,70 @@
+
+ssh prog@94.130.87.122 -p 32235
+pass:PAScQlL1gtlkb835
+твой ип должен быть в вайтлисте на доступ
+sudo есть
+
+
+
+### С ПК (PowerShell)
+
+Проект и копирование:
+
+```powershell
+cd D:\Job\discord-daily-summary-bot
+scp -P 32235 .\bot.py prog@94.130.87.122:~/discord-daily-summary-bot/bot.py
+scp -P 32235 .\.env prog@94.130.87.122:~/discord-daily-summary-bot/.env
+```
+
+Только `bot.py`:
+
+```powershell
+cd D:\Job\discord-daily-summary-bot
+scp -P 32235 .\bot.py prog@94.130.87.122:~/discord-daily-summary-bot/bot.py
+```
+
+Только `.env`:
+
+```powershell
+cd D:\Job\discord-daily-summary-bot
+scp -P 32235 .\.env prog@94.130.87.122:~/discord-daily-summary-bot/.env
+```
+
+Подключение к серверу:
+
+```powershell
+ssh -p 32235 prog@94.130.87.122
+```
+
+---
+
+### На сервере (после SSH)
+
+Служба: **`discord-daily-summary-bot`**
+
+Запуск / перезапуск / остановка:
+
+```bash
+sudo systemctl start discord-daily-summary-bot
+sudo systemctl restart discord-daily-summary-bot
+sudo systemctl stop discord-daily-summary-bot
+```
+
+Статус и включение автозапуска:
+
+```bash
+sudo systemctl status discord-daily-summary-bot --no-pager
+sudo systemctl enable discord-daily-summary-bot
+```
+
+Журнал за последние 15 минут:
+
+```bash
+sudo journalctl -u discord-daily-summary-bot --since '15 min ago' --no-pager
+```
+
+Журнал в реальном времени (выход — `Ctrl+C`):
+
+```bash
+sudo journalctl -u discord-daily-summary-bot -f
+```
